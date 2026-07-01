@@ -1,0 +1,83 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ action }} Course - LMS Admin{% endblock %}
+{% block breadcrumb %}Courses › {{ action }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>{{ action }} Course</h1>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card form-card p-4 mb-3">
+      <h6 class="fw-semibold mb-3">Course Details</h6>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Course Title *</label>
+          <input type="text" name="title" class="form-control" value="{{ course.title|default:'' }}" required placeholder="e.g. Python for Beginners">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea name="description" class="form-control" rows="4" placeholder="What will students learn?">{{ course.description|default:'' }}</textarea>
+        </div>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label">Instructor *</label>
+            <select name="instructor_id" class="form-select" required>
+              <option value="">Select Instructor</option>
+              {% for instructor in instructors %}
+                <option value="{{ instructor.id }}" {% if course and course.instructor_id == instructor.id %}selected{% endif %}>
+                  {{ instructor.name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-sm-3">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+              <option value="draft" {% if not course or course.status == 'draft' %}selected{% endif %}>Draft</option>
+              <option value="published" {% if course and course.status == 'published' %}selected{% endif %}>Published</option>
+              <option value="archived" {% if course and course.status == 'archived' %}selected{% endif %}>Archived</option>
+            </select>
+          </div>
+          <div class="col-sm-3">
+            <label class="form-label">Price (USD)</label>
+            <input type="number" name="price" class="form-control" value="{{ course.price|default:'0' }}" step="0.01" min="0" placeholder="0 = Free">
+          </div>
+        </div>
+        <div class="mb-4 mt-3">
+          <label class="form-label">Thumbnail URL</label>
+          <input type="text" name="thumbnail" class="form-control" value="{{ course.thumbnail|default:'' }}" placeholder="https://...">
+        </div>
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary px-4">{{ action }} Course</button>
+          <a href="{% url 'course_list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% if action == 'Edit' and lessons %}
+  <div class="col-lg-4">
+    <div class="card form-card p-3">
+      <h6 class="fw-semibold mb-3">Lessons ({{ lessons.count }})</h6>
+      <div class="list-group list-group-flush">
+        {% for lesson in lessons %}
+        <div class="list-group-item px-0 d-flex align-items-center gap-2">
+          <span class="badge bg-light text-dark">{{ lesson.order_index }}</span>
+          <div class="flex-grow-1">
+            <div class="small fw-medium">{{ lesson.title }}</div>
+            {% if lesson.duration_minutes %}<div class="text-muted" style="font-size:.7rem">{{ lesson.duration_minutes }} min</div>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="mt-3 text-muted small">
+        <i class="bi bi-info-circle"></i> Add lessons via the FastAPI user panel.
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

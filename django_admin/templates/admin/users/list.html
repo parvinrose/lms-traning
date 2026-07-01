@@ -1,0 +1,98 @@
+{% extends "admin/base.html" %}
+{% block title %}Users - LMS Admin{% endblock %}
+{% block breadcrumb %}Users{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <div>
+    <h1>Users</h1>
+    <p>Manage students and instructors</p>
+  </div>
+  <a href="{% url 'user_create' %}" class="btn btn-primary">
+    <i class="bi bi-plus-lg"></i> Add User
+  </a>
+</div>
+
+<!-- Filters -->
+<div class="card table-card mb-3">
+  <div class="card-body py-2">
+    <form method="get" class="row g-2 align-items-center">
+      <div class="col-sm-5">
+        <input type="text" name="search" class="form-control form-control-sm" placeholder="Search name or email..." value="{{ search }}">
+      </div>
+      <div class="col-sm-3">
+        <select name="role" class="form-select form-select-sm">
+          <option value="">All Roles</option>
+          <option value="student" {% if role_filter == 'student' %}selected{% endif %}>Students</option>
+          <option value="instructor" {% if role_filter == 'instructor' %}selected{% endif %}>Instructors</option>
+          <option value="admin" {% if role_filter == 'admin' %}selected{% endif %}>Admins</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-search"></i> Filter</button>
+        <a href="{% url 'user_list' %}" class="btn btn-sm btn-outline-secondary">Clear</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="card table-card">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr>
+        <th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        {% for u in page_obj %}
+        <tr>
+          <td class="text-muted">{{ u.id }}</td>
+          <td class="fw-medium">{{ u.name }}</td>
+          <td class="text-muted small">{{ u.email }}</td>
+          <td>
+            {% if u.role == 'student' %}<span class="badge badge-published px-2 py-1">Student</span>
+            {% elif u.role == 'instructor' %}<span class="badge" style="background:#ede9fe;color:#7c3aed" class="px-2 py-1">Instructor</span>
+            {% else %}<span class="badge bg-danger px-2 py-1">Admin</span>{% endif %}
+          </td>
+          <td>
+            {% if u.is_active %}<span class="badge badge-published px-2 py-1">Active</span>
+            {% else %}<span class="badge badge-archived px-2 py-1">Inactive</span>{% endif %}
+          </td>
+          <td class="text-muted small">{{ u.created_at|date:"M d, Y" }}</td>
+          <td>
+            <a href="{% url 'user_edit' u.id %}" class="btn btn-sm btn-outline-primary me-1">
+              <i class="bi bi-pencil"></i>
+            </a>
+            <form method="post" action="{% url 'user_delete' u.id %}" class="d-inline" onsubmit="return confirm('Delete {{ u.name }}?')">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No users found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
+    <small class="text-muted">
+      Showing {{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ page_obj.paginator.count }}
+    </small>
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&role={{ role_filter }}&search={{ search }}">‹</a></li>
+        {% endif %}
+        <li class="page-item active"><a class="page-link" href="#">{{ page_obj.number }}</a></li>
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&role={{ role_filter }}&search={{ search }}">›</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

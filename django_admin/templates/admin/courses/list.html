@@ -1,0 +1,96 @@
+{% extends "admin/base.html" %}
+{% block title %}Courses - LMS Admin{% endblock %}
+{% block breadcrumb %}Courses{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <div>
+    <h1>Courses</h1>
+    <p>Create and manage learning content</p>
+  </div>
+  <a href="{% url 'course_create' %}" class="btn btn-primary">
+    <i class="bi bi-plus-lg"></i> New Course
+  </a>
+</div>
+
+<!-- Filters -->
+<div class="card table-card mb-3">
+  <div class="card-body py-2">
+    <form method="get" class="row g-2 align-items-center">
+      <div class="col-sm-5">
+        <input type="text" name="search" class="form-control form-control-sm" placeholder="Search courses..." value="{{ search }}">
+      </div>
+      <div class="col-sm-3">
+        <select name="status" class="form-select form-select-sm">
+          <option value="">All Status</option>
+          <option value="published" {% if status_filter == 'published' %}selected{% endif %}>Published</option>
+          <option value="draft" {% if status_filter == 'draft' %}selected{% endif %}>Draft</option>
+          <option value="archived" {% if status_filter == 'archived' %}selected{% endif %}>Archived</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-search"></i> Filter</button>
+        <a href="{% url 'course_list' %}" class="btn btn-sm btn-outline-secondary">Clear</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card table-card">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr>
+        <th>#</th><th>Course</th><th>Instructor</th><th>Status</th><th>Lessons</th><th>Enrollments</th><th>Price</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        {% for c in page_obj %}
+        <tr>
+          <td class="text-muted">{{ c.id }}</td>
+          <td>
+            <div class="fw-medium">{{ c.title }}</div>
+            <div class="text-muted small">{{ c.description|truncatechars:50 }}</div>
+          </td>
+          <td class="text-muted small">{{ c.instructor.name }}</td>
+          <td>
+            {% if c.status == 'published' %}<span class="badge badge-published px-2 py-1">Published</span>
+            {% elif c.status == 'draft' %}<span class="badge badge-draft px-2 py-1">Draft</span>
+            {% else %}<span class="badge badge-archived px-2 py-1">Archived</span>{% endif %}
+          </td>
+          <td><span class="badge bg-light text-dark">{{ c.lesson_count }} lessons</span></td>
+          <td><span class="badge bg-light text-dark">{{ c.enrollment_count }} enrolled</span></td>
+          <td>{% if c.price == 0 %}<span class="text-success fw-medium">Free</span>{% else %}${{ c.price }}{% endif %}</td>
+          <td>
+            <a href="{% url 'course_edit' c.id %}" class="btn btn-sm btn-outline-primary me-1">
+              <i class="bi bi-pencil"></i>
+            </a>
+            <form method="post" action="{% url 'course_delete' c.id %}" class="d-inline" onsubmit="return confirm('Delete {{ c.title }}?')">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center text-muted py-4">No courses found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
+    <small class="text-muted">Showing {{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ page_obj.paginator.count }}</small>
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&status={{ status_filter }}&search={{ search }}">‹</a></li>
+        {% endif %}
+        <li class="page-item active"><a class="page-link" href="#">{{ page_obj.number }}</a></li>
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&status={{ status_filter }}&search={{ search }}">›</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

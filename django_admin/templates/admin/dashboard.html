@@ -1,0 +1,161 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard - LMS Admin{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Overview of your Learning Management Platform</p>
+  </div>
+  <div class="text-muted small">
+    <i class="bi bi-clock"></i> Last updated: just now
+  </div>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#ede9fe"><span style="color:#7c3aed">👥</span></div>
+        <div>
+          <div class="text-muted small">Total Users</div>
+          <div class="fw-bold fs-4">{{ stats.total_users }}</div>
+          <div class="text-muted" style="font-size:.75rem">{{ stats.total_students }} students · {{ stats.total_instructors }} instructors</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#dbeafe"><span style="color:#2563eb">📚</span></div>
+        <div>
+          <div class="text-muted small">Courses</div>
+          <div class="fw-bold fs-4">{{ stats.total_courses }}</div>
+          <div class="text-muted" style="font-size:.75rem">{{ stats.published_courses }} published</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#dcfce7"><span style="color:#16a34a">✅</span></div>
+        <div>
+          <div class="text-muted small">Active Enrollments</div>
+          <div class="fw-bold fs-4">{{ stats.total_enrollments }}</div>
+          <div class="text-muted" style="font-size:.75rem">{{ stats.completed_enrollments }} completed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:#fef9c3"><span style="color:#ca8a04">🏆</span></div>
+        <div>
+          <div class="text-muted small">Completion Rate</div>
+          <div class="fw-bold fs-4">
+            {% if stats.total_enrollments > 0 %}
+              {{ stats.completed_enrollments|floatformat:0 }}%
+            {% else %}0%{% endif %}
+          </div>
+          <div class="text-muted" style="font-size:.75rem">across all courses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="card table-card p-3">
+      <h6 class="fw-semibold mb-3">Enrollment Trend (Last 6 Months)</h6>
+      <canvas id="enrollmentChart" height="100"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card table-card p-3">
+      <h6 class="fw-semibold mb-3">Top Enrolled Courses</h6>
+      <canvas id="topCoursesChart" height="180"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Enrollments -->
+<div class="card table-card">
+  <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-3">
+    <h6 class="fw-semibold mb-0">Recent Enrollments</h6>
+    <a href="{% url 'enrollment_list' %}" class="btn btn-sm btn-outline-primary">View All</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr>
+        <th>Student</th><th>Course</th><th>Date</th><th>Status</th>
+      </tr></thead>
+      <tbody>
+        {% for e in recent_enrollments %}
+        <tr>
+          <td>
+            <div class="fw-medium">{{ e.user.name }}</div>
+            <div class="text-muted small">{{ e.user.email }}</div>
+          </td>
+          <td>{{ e.course.title }}</td>
+          <td class="text-muted small">{{ e.enrolled_on|date:"M d, Y" }}</td>
+          <td>
+            {% if e.status == 'active' %}<span class="badge badge-published px-2 py-1 rounded">Active</span>
+            {% elif e.status == 'completed' %}<span class="badge bg-info px-2 py-1 rounded">Completed</span>
+            {% else %}<span class="badge badge-archived px-2 py-1 rounded">Dropped</span>{% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-center text-muted py-4">No enrollments yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const labels = {{ chart_labels|safe }};
+const data = {{ chart_data|safe }};
+
+// Enrollment trend chart
+new Chart(document.getElementById('enrollmentChart'), {
+  type: 'line',
+  data: {
+    labels: labels.length ? labels : ['Jan','Feb','Mar','Apr','May','Jun'],
+    datasets: [{
+      label: 'Enrollments',
+      data: data.length ? data : [0,0,0,0,0,0],
+      borderColor: '#4f46e5',
+      backgroundColor: 'rgba(79,70,229,.08)',
+      borderWidth: 2, fill: true, tension: .4,
+      pointBackgroundColor: '#4f46e5', pointRadius: 4,
+    }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+});
+
+// Top courses chart
+const topCourses = [{% for c in top_courses %}"{{ c.title|truncatechars:20 }}",{% endfor %}];
+const topData = [{% for c in top_courses %}{{ c.enroll_count }},{% endfor %}];
+new Chart(document.getElementById('topCoursesChart'), {
+  type: 'doughnut',
+  data: {
+    labels: topCourses.length ? topCourses : ['No data'],
+    datasets: [{
+      data: topData.length ? topData : [1],
+      backgroundColor: ['#4f46e5','#7c3aed','#2563eb','#0891b2','#16a34a'],
+      borderWidth: 0,
+    }]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "admin/base.html" %}
+{% block title %}Reports - LMS Admin{% endblock %}
+{% block breadcrumb %}Reports{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Reports & Analytics</h1>
+  <p>Platform insights with Chart.js visualizations</p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-7">
+    <div class="card table-card p-4">
+      <h6 class="fw-semibold mb-3">Top Enrolled Courses</h6>
+      <canvas id="topCoursesBar" height="180"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card table-card p-4">
+      <h6 class="fw-semibold mb-3">Course Enrollment Ranking</h6>
+      <div class="list-group list-group-flush">
+        {% for c in top_courses %}
+        <div class="list-group-item px-0 d-flex align-items-center gap-3">
+          <span class="fw-bold text-muted" style="min-width:1.5rem">{{ forloop.counter }}</span>
+          <div class="flex-grow-1">
+            <div class="small fw-medium">{{ c.title|truncatechars:35 }}</div>
+            <div class="progress mt-1" style="height:4px">
+              <div class="progress-bar" style="width:{% widthratio c.enroll_count top_courses.0.enroll_count 100 %}%;background:#4f46e5"></div>
+            </div>
+          </div>
+          <span class="badge bg-light text-dark">{{ c.enroll_count }}</span>
+        </div>
+        {% empty %}
+        <p class="text-muted text-center py-3">No enrollment data yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const topData = {{ top_courses_json|safe }};
+new Chart(document.getElementById('topCoursesBar'), {
+  type: 'bar',
+  data: {
+    labels: topData.map(c => c.title.length > 20 ? c.title.slice(0,20)+'…' : c.title),
+    datasets: [{
+      label: 'Enrollments',
+      data: topData.map(c => c.enrollments),
+      backgroundColor: 'rgba(79,70,229,.8)',
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+  }
+});
+</script>
+{% endblock %}

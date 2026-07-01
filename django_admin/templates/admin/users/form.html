@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ action }} User - LMS Admin{% endblock %}
+{% block breadcrumb %}Users › {{ action }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>{{ action }} User</h1>
+  <p>{% if action == 'Create' %}Add a new student or instructor{% else %}Update user details{% endif %}</p>
+</div>
+
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card form-card p-4">
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Full Name *</label>
+          <input type="text" name="name" class="form-control" value="{{ lms_user.name|default:'' }}" required placeholder="e.g. John Smith">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email Address *</label>
+          <input type="email" name="email" class="form-control" value="{{ lms_user.email|default:'' }}" required placeholder="user@example.com">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Role *</label>
+          <select name="role" class="form-select">
+            <option value="student" {% if lms_user.role == 'student' %}selected{% endif %}>Student</option>
+            <option value="instructor" {% if lms_user.role == 'instructor' %}selected{% endif %}>Instructor</option>
+            <option value="admin" {% if lms_user.role == 'admin' %}selected{% endif %}>Admin</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password {% if action == 'Edit' %}<span class="text-muted small">(leave blank to keep current)</span>{% else %}*{% endif %}</label>
+          <input type="password" name="password" class="form-control" {% if action == 'Create' %}required{% endif %} placeholder="Min. 6 characters">
+        </div>
+        {% if action == 'Edit' %}
+        <div class="mb-4">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="is_active" id="is_active" {% if lms_user.is_active %}checked{% endif %}>
+            <label class="form-check-label" for="is_active">Active account</label>
+          </div>
+        </div>
+        {% endif %}
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary px-4">{{ action }} User</button>
+          <a href="{% url 'user_list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

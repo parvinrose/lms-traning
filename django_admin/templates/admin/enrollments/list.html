@@ -1,0 +1,86 @@
+{% extends "admin/base.html" %}
+{% block title %}Enrollments - LMS Admin{% endblock %}
+{% block breadcrumb %}Enrollments{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Enrollments</h1>
+  <p>Track all student course enrollments</p>
+</div>
+
+<div class="card table-card mb-3">
+  <div class="card-body py-2">
+    <form method="get" class="row g-2 align-items-center">
+      <div class="col-sm-5">
+        <input type="text" name="search" class="form-control form-control-sm" placeholder="Search student or course..." value="{{ search }}">
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-search"></i> Search</button>
+        <a href="{% url 'enrollment_list' %}" class="btn btn-sm btn-outline-secondary">Clear</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card table-card">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead><tr>
+        <th>#</th><th>Student</th><th>Course</th><th>Enrolled On</th><th>Status</th><th>Progress</th>
+      </tr></thead>
+      <tbody>
+        {% for e in page_obj %}
+        <tr>
+          <td class="text-muted">{{ e.id }}</td>
+          <td>
+            <div class="fw-medium">{{ e.user.name }}</div>
+            <div class="text-muted small">{{ e.user.email }}</div>
+          </td>
+          <td>
+            <div class="fw-medium">{{ e.course.title }}</div>
+            <div class="text-muted small">{{ e.course.instructor.name }}</div>
+          </td>
+          <td class="text-muted small">{{ e.enrolled_on|date:"M d, Y" }}</td>
+          <td>
+            {% if e.status == 'active' %}<span class="badge badge-published px-2 py-1">Active</span>
+            {% elif e.status == 'completed' %}<span class="badge bg-info px-2 py-1">Completed</span>
+            {% else %}<span class="badge badge-archived px-2 py-1">Dropped</span>{% endif %}
+          </td>
+          <td>
+            {% if e.progress %}
+              <div class="d-flex align-items-center gap-2">
+                <div class="progress flex-grow-1" style="height:6px;min-width:80px">
+                  <div class="progress-bar bg-success" style="width:{{ e.progress.progress_percent }}%"></div>
+                </div>
+                <small class="text-muted">{{ e.progress.progress_percent }}%</small>
+              </div>
+            {% else %}
+              <span class="text-muted small">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No enrollments found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
+    <small class="text-muted">Showing {{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ page_obj.paginator.count }}</small>
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&search={{ search }}">‹</a></li>
+        {% endif %}
+        <li class="page-item active"><a class="page-link" href="#">{{ page_obj.number }}</a></li>
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&search={{ search }}">›</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
