@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Reports</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* =========================
+           Global Styles
+        ========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8fff5, #f4fffb);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* =========================
+           Container
+        ========================== */
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 128, 96, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top Gradient Strip */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(
+                90deg,
+                #0a7f6f,   /* Peacock Green */
+                #1b8f5a,   /* Parrot Green */
+                #2e7d32    /* Leaf Green */
+            );
+        }
+
+        /* =========================
+           Title
+        ========================== */
+        h1 {
+            text-align: center;
+            color: #0a7f6f;
+            margin-bottom: 25px;
+            font-size: 26px;
+        }
+
+        /* =========================
+           Report Boxes
+        ========================== */
+        .box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+        }
+
+        .box strong {
+            font-size: 20px;
+        }
+
+        /* =========================
+           Color Variants
+        ========================== */
+        .present {
+            background: linear-gradient(135deg, #e8fff1, #c9f5db);
+            color: #1b8f5a; /* Parrot Green */
+        }
+
+        .absent {
+            background: linear-gradient(135deg, #fff0f0, #ffd6d6);
+            color: #c0392b;
+        }
+
+        .leave {
+            background: linear-gradient(135deg, #f0fff3, #d6f5dd);
+            color: #2e7d32; /* Leaf Green */
+        }
+
+        /* =========================
+           Footer Button
+        ========================== */
+        .actions {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #1abc9c, #16a085);
+            color: white;
+            font-weight: 600;
+            transition: 0.3s ease;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        /* =========================
+           Responsive
+        ========================== */
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Attendance Reports</h1>
+
+    <div class="box present">
+        <span>Present</span>
+        <strong>{{ present }}</strong>
+    </div>
+
+    <div class="box absent">
+        <span>Absent</span>
+        <strong>{{ absent }}</strong>
+    </div>
+
+    <div class="box leave">
+        <span>Leave</span>
+        <strong>{{ leave }}</strong>
+    </div>
+
+    <div class="actions">
+        <a href="{% url 'attendance_dashboard' %}" class="btn">
+            Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

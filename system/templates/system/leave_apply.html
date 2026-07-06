@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Apply Leave</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <style>
+
+        /* ---------- Color Theme ---------- */
+        :root{
+            --peacock: #1BA098;      /* light peacock green */
+            --parrot:  #49D17C;      /* light parrot green  */
+            --leaf:    #7FD07A;      /* light leaf green    */
+            --bg:      #F4FFF7;
+        }
+
+        body{
+            margin:0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color:#222;
+        }
+
+        .page{
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1{
+            color: var(--peacock);
+            margin-bottom: 8px;
+        }
+
+        .subtitle{
+            color:#555;
+            margin-bottom: 25px;
+        }
+
+        /* ---------- Card ---------- */
+        .card{
+            background:white;
+            padding:20px 30px;
+            border-radius:18px;
+            box-shadow:0 10px 25px rgba(0,0,0,.08);
+        }
+
+        /* ---------- Form ---------- */
+        label{
+            font-weight:600;
+            margin-top:15px;
+            display:block;
+        }
+
+        select,
+        input,
+        textarea{
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            border:1px solid #cfcfcf;
+            margin-top:5px;
+            outline:none;
+        }
+
+        textarea{
+            height:120px;
+            resize:vertical;
+        }
+
+        select:focus,
+        input:focus,
+        textarea:focus{
+            border-color: var(--parrot);
+            box-shadow:0 0 0 2px rgba(73,209,124,0.2);
+        }
+
+        /* ---------- Button ---------- */
+        .btn{
+            margin-top:20px;
+            padding:12px 25px;
+            border:none;
+            border-radius:30px;
+            background: linear-gradient(45deg, var(--peacock), var(--leaf), var(--parrot));
+            color:white;
+            font-size:15px;
+            font-weight:700;
+            cursor:pointer;
+            transition:.2s;
+        }
+
+        .btn:hover{
+            transform: translateY(-2px);
+            box-shadow:0 10px 20px rgba(0,0,0,.15);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>📝 Apply for Leave</h1>
+    <div class="subtitle">Fill the details below and submit your leave request</div>
+
+    <div class="card">
+
+        <form method="post">
+            <!-- Django CSRF -->
+            {% csrf_token %}
+
+            <label>Leave Type</label>
+            <select name="leave_type">
+                <option value="1">Annual Leave</option>
+                <option value="2">Sick Leave</option>
+                <option value="3">Casual Leave</option>
+                <option value="4">Maternity Leave</option>
+                <option value="5">Paternity Leave</option>
+                <option value="6">Comp-off</option>
+                <option value="7">Study Leave</option>
+                <option value="8">Medical Leave</option>
+                <option value="9">Bereavement Leave</option>
+                <option value="10">Special Leave</option>
+            </select>
+
+            <label>Start Date</label>
+            <input type="date" name="start_date">
+
+            <label>End Date</label>
+            <input type="date" name="end_date">
+
+            <label>Reason</label>
+            <textarea name="reason"></textarea>
+
+            <button class="btn">Submit Application</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

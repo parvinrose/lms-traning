@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Check In</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* =========================
+           Global Styles
+        ========================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8fff5, #f4fffb);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* =========================
+           Card
+        ========================== */
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 128, 96, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top Gradient Strip */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 6px;
+            width: 100%;
+            background: linear-gradient(
+                90deg,
+                #0a7f6f,   /* Peacock Green */
+                #1b8f5a,   /* Parrot Green */
+                #2e7d32    /* Leaf Green */
+            );
+        }
+
+        /* =========================
+           Title
+        ========================== */
+        h1 {
+            margin-bottom: 15px;
+            color: #0a7f6f;
+            font-size: 28px;
+        }
+
+        /* =========================
+           Success Message
+        ========================== */
+        .success {
+            background: linear-gradient(135deg, #e8fff1, #d6f5dd);
+            color: #1b8f5a;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 20px;
+            box-shadow: inset 0 0 0 1px #b9e7d9;
+        }
+
+        /* =========================
+           Icon Circle
+        ========================== */
+        .icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1abc9c, #2ecc71);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+        }
+
+        /* =========================
+           Responsive
+        ========================== */
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="icon">✔</div>
+
+    <h1>Check In</h1>
+
+    <p class="success">
+        Checked in at <br>
+        <strong>{{ attendance.check_in_time }}</strong>
+    </p>
+
+</div>
+
+</body>
+</html>

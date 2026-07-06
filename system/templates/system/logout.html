@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logged Out - HRMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInAnim 1s forwards;
+        }
+        @keyframes fadeInAnim {
+            to { opacity: 1; }
+        }
+
+        /* Button hover animation */
+        .btn:hover {
+            transform: scale(1.05);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Card hover effect */
+        .card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Bounce animation for icon */
+        .animate-bounce-slow {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-green-50 flex items-center justify-center min-h-screen font-sans">
+
+<!-- ===== LOGOUT CARD ===== -->
+<div class="card bg-gradient-to-br from-teal-200 via-green-200 to-lime-200 p-10 rounded-2xl shadow-xl w-full max-w-md fade-in text-center">
+    <!-- Logout Icon / Emoji -->
+    <div class="text-6xl mb-6 animate-bounce-slow">👋</div>
+
+    <h1 class="text-3xl font-bold text-green-900 mb-4">You have been logged out!</h1>
+    <p class="text-green-800 text-lg mb-6">
+        Thank you for using HRMS. See you again soon.
+    </p>
+
+    <a href="{% url 'login' %}" 
+       class="btn inline-block bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded transition">
+        Login Again
+    </a>
+
+    <!-- Footer info -->
+    <p class="mt-6 text-green-800 text-sm">&copy; 2026 HRMS System</p>
+</div>
+
+</body>
+</html>

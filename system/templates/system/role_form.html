@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add / Edit Role - HRMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Card hover animation */
+        .card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-green-50 font-sans min-h-screen">
+
+    <!-- ===== HEADER ===== -->
+    <header class="bg-gradient-to-r from-green-200 via-green-300 to-green-400 shadow-md p-4 flex justify-between items-center">
+        <div class="text-2xl font-bold text-green-900">HRMS Dashboard</div>
+        <nav class="space-x-6">
+            <a href="home.html" class="text-green-800 hover:text-green-900 font-medium">Home</a>
+            <a href="roles.html" class="text-green-800 hover:text-green-900 font-medium">Roles</a>
+            <a href="users.html" class="text-green-800 hover:text-green-900 font-medium">Users</a>
+            <a href="employees.html" class="text-green-800 hover:text-green-900 font-medium">Employees</a>
+            <a href="logout.html" class="text-red-600 hover:text-red-700 font-medium">Logout</a>
+        </nav>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="p-8 text-center bg-gradient-to-r from-green-300 via-green-400 to-green-200 rounded-b-xl shadow-md mb-8">
+        <h1 class="text-4xl font-bold text-green-900 mb-2 animate-pulse">Add / Edit Role</h1>
+        <p class="text-green-800 text-lg">Enter role details and save it in the HRMS system.</p>
+    </section>
+
+    <!-- ===== FORM CARD ===== -->
+    <div class="max-w-md mx-auto p-6 bg-gradient-to-br from-teal-200 via-green-300 to-lime-200 rounded-xl shadow-lg card">
+        
+        <!-- Error message example -->
+        <!-- <div class="bg-red-100 text-red-700 p-2 rounded mb-4">Role name cannot be empty.</div> -->
+
+        <form action="#" method="POST" class="space-y-4">
+            
+            <!-- Role Name -->
+            <div>
+                <label for="name" class="block text-green-900 font-semibold mb-1">Role Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter role name"
+                    class="w-full px-4 py-2 rounded-lg border border-green-300 focus:ring-2 focus:ring-green-400 focus:outline-none">
+            </div>
+
+            <!-- Active Status -->
+            <div class="flex items-center space-x-2">
+                <input type="checkbox" id="is_active" name="is_active" checked
+                    class="w-4 h-4 text-green-600 bg-green-100 border-green-300 rounded focus:ring-2 focus:ring-green-400">
+                <label for="is_active" class="text-green-900 font-medium">Active</label>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex justify-between mt-4">
+                <a href="roles.html" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded shadow transition transform hover:-translate-y-1">
+                    Cancel
+                </a>
+                <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded shadow transition transform hover:-translate-y-1">
+                    Save Role
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="text-center p-4 bg-green-100 mt-10 shadow-inner">
+        <p class="text-green-800">&copy; 2026 HRMS System. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance List</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5fdf8;
+        }
+
+        h2 {
+            color: #1b7f6b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #a7e6c7;
+        }
+
+        .filter-box {
+            margin-bottom: 15px;
+            background: #e8fff2;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .pagination {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .pagination a {
+            padding: 6px 12px;
+            margin: 2px;
+            background: #b8f2d4;
+            text-decoration: none;
+            color: black;
+            border-radius: 4px;
+        }
+
+        .status-PRESENT { color: green; font-weight: bold; }
+        .status-ABSENT { color: red; font-weight: bold; }
+        .status-HALF_DAY { color: orange; font-weight: bold; }
+        .status-ON_LEAVE { color: blue; font-weight: bold; }
+        .status-HOLIDAY { color: gray; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+
+<h2>Attendance</h2>
+
+<!-- ================= FILTERS ================= -->
+<form method="get" class="filter-box">
+    <b>By Status:</b>
+    <select name="status">
+        <option value="ALL">All</option>
+        <option value="PRESENT">Present</option>
+        <option value="ABSENT">Absent</option>
+        <option value="HALF_DAY">Half Day</option>
+        <option value="ON_LEAVE">On Leave</option>
+        <option value="HOLIDAY">Holiday</option>
+    </select>
+
+    &nbsp;&nbsp;
+
+    <b>By Date:</b>
+    <select name="date">
+        <option value="">Any Date</option>
+        <option value="today">Today</option>
+        <option value="7days">Past 7 Days</option>
+        <option value="month">This Month</option>
+        <option value="year">This Year</option>
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
+
+<!-- ================= TABLE ================= -->
+<table>
+    <tr>
+        <th>User</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Check In</th>
+        <th>Check Out</th>
+    </tr>
+
+    {% for att in page_obj %}
+    <tr>
+        <td>{{ att.user.username }}</td>
+        <td>{{ att.date }}</td>
+        <td class="status-{{ att.status }}">{{ att.get_status_display }}</td>
+        <td>{{ att.check_in|default:"-" }}</td>
+        <td>{{ att.check_out|default:"-" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No attendance records</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- ================= PAGINATION ================= -->
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+
+</body>
+</html>

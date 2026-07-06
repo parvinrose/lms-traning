@@ -1,0 +1,179 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shift Configuration</title>
+    <style>
+        /* ====================
+           COLORS: LIGHT PEACOCK GREEN, LIGHT PARROT GREEN, LIGHT LEAF GREEN
+           ==================== */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f5e9; /* light leaf green */
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #00796b; /* peacock green */
+        }
+
+        h2 {
+            color: #2e7d32; /* parrot green */
+            margin-top: 30px;
+        }
+
+        .form-container {
+            background-color: #f1f8e9; /* light green background */
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        form label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #00796b; /* peacock green */
+        }
+
+        form input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #b2dfdb;
+        }
+
+        form button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #2e7d32; /* parrot green */
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #1b5e20; /* darker green */
+        }
+
+        .shift-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .shift-table th, .shift-table td {
+            border: 1px solid #b2dfdb;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .shift-table th {
+            background-color: #a5d6a7; /* light green header */
+            color: #004d40; /* dark green text */
+        }
+
+        .shift-table tr:nth-child(even) {
+            background-color: #e8f5e9; /* light leaf green */
+        }
+
+        .messages {
+            margin: 10px 0;
+        }
+
+        .messages .success {
+            background-color: #c8e6c9;
+            padding: 10px;
+            border-radius: 5px;
+            color: #2e7d32;
+            margin-bottom: 5px;
+        }
+
+        .messages .error {
+            background-color: #ffcdd2;
+            padding: 10px;
+            border-radius: 5px;
+            color: #c62828;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Shift Configuration</h1>
+
+        <!-- Display Django messages -->
+        <div class="messages">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- Form to add new shift -->
+        <div class="form-container">
+            <h2>Add New Shift</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <label>Name *</label>
+                <input type="text" name="name" placeholder="Shift Name" required>
+
+                <label>Start Time *</label>
+                <input type="time" name="start_time" required>
+
+                <label>End Time *</label>
+                <input type="time" name="end_time" required>
+
+                <label>Grace Minutes</label>
+                <input type="number" name="grace_minutes" value="0" min="0">
+
+                <button type="submit">Add Shift</button>
+            </form>
+        </div>
+
+        <!-- Display all shifts -->
+        <div class="shift-table">
+            <h2>All Shifts</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Grace Minutes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for shift in shifts %}
+                    <tr>
+                        <td>{{ shift.name }}</td>
+                        <td>{{ shift.start_time }}</td>
+                        <td>{{ shift.end_time }}</td>
+                        <td>{{ shift.grace_minutes }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No shifts added yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

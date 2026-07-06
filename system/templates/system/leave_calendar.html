@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leave Calendar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        /* ---- Color Theme ---- */
+        :root{
+            --peacock:#1BA098;
+            --parrot:#49D17C;
+            --leaf:#7FD07A;
+            --bg:#F4FFF7;
+        }
+
+        body{
+            margin:0;
+            background:var(--bg);
+            font-family: Arial, Helvetica, sans-serif;
+            color:#222;
+        }
+
+        .page{
+            max-width:1100px;
+            margin:40px auto;
+            padding:20px;
+        }
+
+        h1{
+            color:var(--peacock);
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        /* ---- Calendar Card ---- */
+        .calendar-card{
+            background:white;
+            padding:20px;
+            border-radius:18px;
+            box-shadow:0 10px 25px rgba(0,0,0,.08);
+        }
+
+        /* ---- Calendar Grid ---- */
+        .calendar-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:15px;
+        }
+
+        .calendar-header h2{
+            margin:0;
+            color:var(--peacock);
+        }
+
+        .calendar-grid{
+            display:grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap:8px;
+        }
+
+        .day-name{
+            font-weight:700;
+            text-align:center;
+            padding:6px 0;
+            color:#155e4f;
+        }
+
+        .day{
+            height:90px;
+            background:#f8fff9;
+            border-radius:14px;
+            padding:8px;
+            font-weight:700;
+            box-shadow: inset 0 0 0 1px #e6f7ea;
+        }
+
+        .today{
+            border:2px solid var(--parrot);
+        }
+
+        .leave-day{
+            background:rgba(127,208,122,0.25);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>📅 Leave Calendar</h1>
+    <div class="subtitle">View upcoming and past leaves visually</div>
+
+    <div class="calendar-card" id="calendar">
+        <!-- Calendar renders here -->
+    </div>
+
+</div>
+
+<script>
+    // -------- Simple JS Monthly Calendar --------
+    const calendarEl = document.getElementById("calendar");
+
+    // Create header
+    const date = new Date();
+    const monthYear = date.toLocaleString("default", { month: "long", year: "numeric" });
+
+    const header = document.createElement("div");
+    header.className = "calendar-header";
+    header.innerHTML = `<h2>${monthYear}</h2>`;
+    calendarEl.appendChild(header);
+
+    // Day names
+    const daysWrapper = document.createElement("div");
+    daysWrapper.className = "calendar-grid";
+    const dayNames = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+    dayNames.forEach(d=>{
+        const div = document.createElement("div");
+        div.className="day-name";
+        div.textContent=d;
+        daysWrapper.appendChild(div);
+    });
+
+    // Days
+    const first = new Date(date.getFullYear(), date.getMonth(), 1);
+    const last = new Date(date.getFullYear(), date.getMonth()+1, 0);
+
+    // Empty boxes before first day
+    for(let i=0;i<first.getDay();i++){
+        const e = document.createElement("div");
+        e.className="day";
+        e.innerHTML="&nbsp;";
+        daysWrapper.appendChild(e);
+    }
+
+    // Actual days
+    for(let d=1; d<=last.getDate(); d++){
+        const dayBox = document.createElement("div");
+        dayBox.className="day";
+
+        // highlight today
+        if(
+            d === date.getDate() &&
+            date.getMonth() === new Date().getMonth()
+        ){
+            dayBox.classList.add("today");
+        }
+
+        dayBox.textContent = d;
+        daysWrapper.appendChild(dayBox);
+    }
+
+    calendarEl.appendChild(daysWrapper);
+</script>
+
+</body>
+</html>

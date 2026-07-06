@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leave Balance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        /* ---- Color Theme ---- */
+        :root{
+            --peacock:#1BA098;
+            --parrot:#49D17C;
+            --leaf:#7FD07A;
+            --bg:#F4FFF7;
+        }
+
+        body{
+            margin:0;
+            background:var(--bg);
+            font-family: Arial, Helvetica, sans-serif;
+            color:#222;
+        }
+
+        .page{
+            max-width: 1000px;
+            margin:40px auto;
+            padding:20px;
+        }
+
+        h1{
+            color:var(--peacock);
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        /* ---- Grid ---- */
+        .grid{
+            display:grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap:18px;
+        }
+
+        @media (min-width: 768px){
+            .grid{
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ---- Card ---- */
+        .card{
+            padding:18px 20px;
+            border-radius:18px;
+            background:white;
+            box-shadow:0 10px 25px rgba(0,0,0,.08);
+            border:1px solid #e9f8ef;
+        }
+
+        .card-gradient{
+            background: linear-gradient(
+                135deg,
+                rgba(27,160,152,0.15),
+                rgba(127,208,122,0.15)
+            );
+        }
+
+        .card-title{
+            font-weight:700;
+            color:#155e4f;
+            margin-bottom:6px;
+        }
+
+        .value{
+            font-size:34px;
+            font-weight:900;
+            color:var(--leaf);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>🧮 Leave Balance Summary</h1>
+    <div class="subtitle">Remaining vs entitled leave for each leave type</div>
+
+    <div class="grid">
+
+        {% for b in balances %}
+        <div class="card card-gradient">
+            <p class="card-title">{{ b.leave_type.name }}</p>
+            <h2 class="value">{{ b.remaining }}/{{ b.entitled }}</h2>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

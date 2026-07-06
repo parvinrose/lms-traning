@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HRMS Attendance Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* =======================
+   GLOBAL
+======================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Tahoma,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#e8fff5,#f4fffb);
+    padding:30px;
+    color:#034f43;
+}
+
+/* =======================
+   CONTAINER
+======================= */
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* =======================
+   HEADER
+======================= */
+.header{
+    background:linear-gradient(135deg,#baf3e2,#e8fff5);
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+    margin-bottom:30px;
+    box-shadow:0 8px 20px rgba(0,128,96,.18);
+}
+
+.header h1{
+    color:#0a7f6f;
+    font-size:32px;
+}
+
+.header p{
+    color:#4f9f8f;
+    margin-top:5px;
+}
+
+/* =======================
+   GRID
+======================= */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+/* =======================
+   CARD
+======================= */
+.card{
+    background:linear-gradient(135deg,#e7fff6,#f3fffa);
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 6px 18px rgba(0,128,96,.12);
+}
+
+.card h2{
+    color:#067d68;
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+/* =======================
+   STATUS ROW
+======================= */
+.row{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px dashed #bfeee0;
+    font-size:14px;
+}
+.row:last-child{border-bottom:none}
+
+/* =======================
+   SUMMARY
+======================= */
+.summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.summary-box{
+    text-align:center;
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+
+.present{
+    background:linear-gradient(135deg,#e8fff1,#c9f5db);
+    color:#1b8f5a;
+}
+.absent{
+    background:linear-gradient(135deg,#fff0f0,#ffd6d6);
+    color:#c0392b;
+}
+.leave{
+    background:linear-gradient(135deg,#f0fff3,#d6f5dd);
+    color:#2e7d32;
+}
+
+/* =======================
+   BUTTONS
+======================= */
+.btn{
+    padding:12px 20px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    color:#fff;
+    transition:.3s;
+}
+
+.checkin{background:#16a085}
+.checkout{background:#27ae60}
+.save{background:#0a7f6f}
+
+.btn:hover{
+    transform:translateY(-2px);
+    opacity:.9;
+}
+
+/* =======================
+   INPUT
+======================= */
+input,textarea,select{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #bfeee0;
+    margin-top:6px;
+}
+
+/* =======================
+   CALENDAR
+======================= */
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:8px;
+    margin-top:10px;
+}
+
+.day{
+    padding:12px;
+    text-align:center;
+    border-radius:10px;
+    font-size:13px;
+}
+
+.day.present{background:#c9f5db}
+.day.absent{background:#ffd6d6}
+.day.leave{background:#d6f5dd}
+.day.holiday{background:#e3f2fd;color:#1565c0}
+
+/* =======================
+   TABLE
+======================= */
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+}
+
+th,td{
+    padding:10px;
+    border-bottom:1px solid #dff5ee;
+    text-align:left;
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media(max-width:768px){
+    .summary{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Attendance Dashboard</h1>
+    <p>Today: {{ today }}</p>
+</div>
+
+<!-- GRID -->
+<div class="grid">
+
+<!-- EMPLOYEE TODAY STATUS -->
+<div class="card">
+<h2>Today's Status</h2>
+<div class="row"><span>Status</span><strong>Present</strong></div>
+<div class="row"><span>Shift</span><strong>General</strong></div>
+<div class="row"><span>Check In</span><strong>09:32 AM</strong></div>
+<div class="row"><span>Check Out</span><strong>—</strong></div>
+</div>
+
+<!-- MONTHLY SUMMARY -->
+<div class="card">
+<h2>Monthly Summary</h2>
+<div class="summary">
+    <div class="summary-box present">
+        <h3>Present</h3><h1>18</h1>
+    </div>
+    <div class="summary-box absent">
+        <h3>Absent</h3><h1>2</h1>
+    </div>
+    <div class="summary-box leave">
+        <h3>Leave</h3><h1>3</h1>
+    </div>
+</div>
+</div>
+
+<!-- CHECK IN / OUT -->
+<div class="card">
+<h2>Check In / Check Out</h2>
+<label>Current Time</label>
+<input value="09:30 AM" readonly>
+
+<label>Reason (optional)</label>
+<textarea rows="3" placeholder="Late due to traffic..."></textarea>
+
+<br><br>
+<form action="{% url 'checkin' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn checkin">Check In</button>   
+    <button type="submit" class="btn checkout">Check Out</button>
+</form>
+</div>
+
+<!-- UPCOMING SHIFTS -->
+<div class="card">
+<h2>Upcoming Shifts</h2>
+<div class="row"><span>22 Jan</span><strong>09:30 – 18:30</strong></div>
+<div class="row"><span>23 Jan</span><strong>09:30 – 18:30</strong></div>
+<div class="row"><span>24 Jan</span><strong>Night Shift</strong></div>
+</div>
+
+<!-- ATTENDANCE CALENDAR -->
+<div class="card">
+<h2>Attendance Calendar</h2>
+<div class="calendar">
+    <div class="day present">1</div>
+    <div class="day present">2</div>
+    <div class="day absent">3</div>
+    <div class="day leave">4</div>
+    <div class="day holiday">5</div>
+    <div class="day present">6</div>
+    <div class="day present">7</div>
+</div>
+</div>
+
+<!-- MANAGER TEAM VIEW -->
+<div class="card">
+<h2>Team Attendance (Manager)</h2>
+<table>
+<tr><th>Name</th><th>Status</th><th>Shift</th></tr>
+<tr><td>Parvin A</td><td>Present</td><td>General</td></tr>
+<tr><td>Ravi K</td><td>Leave</td><td>—</td></tr>
+<tr><td>Sneha M</td><td>Absent</td><td>—</td></tr>
+</table>
+</div>
+
+<!-- ADMIN SHIFT CONFIG -->
+<div class="card">
+<h2>Admin – Shift Configuration</h2>
+<label>Shift Name</label>
+<input placeholder="General Shift">
+
+<label>Start Time</label>
+<input type="time">
+
+<label>End Time</label>
+<input type="time">
+
+<label>Grace Minutes</label>
+<input type="number" value="10">
+
+<br><br>
+<button class="btn save">Save Shift</button>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

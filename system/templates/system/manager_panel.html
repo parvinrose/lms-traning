@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manager Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        /* ---- Color Theme ---- */
+        :root{
+            --peacock:#1BA098;
+            --parrot:#49D17C;
+            --leaf:#7FD07A;
+            --bg:#F4FFF7;
+        }
+
+        body{
+            margin:0;
+            background:var(--bg);
+            font-family: Arial, Helvetica, sans-serif;
+            color:#222;
+        }
+
+        .page{
+            max-width: 1100px;
+            margin:40px auto;
+            padding:20px;
+        }
+
+        h1{
+            color:var(--peacock);
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        /* ---- Table Card ---- */
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:18px;
+            box-shadow:0 10px 25px rgba(0,0,0,.08);
+            overflow-x:auto;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            text-align:left;
+            padding:12px;
+            background:linear-gradient(45deg,var(--peacock),var(--leaf));
+            color:white;
+        }
+
+        td{
+            padding:12px;
+        }
+
+        tr:nth-child(even){
+            background:#f9fff9;
+        }
+
+        tr:hover{
+            background:#ecfff1;
+        }
+
+        .actions{
+            display:flex;
+            gap:8px;
+        }
+
+        .btn{
+            padding:8px 14px;
+            border-radius:30px;
+            color:white;
+            text-decoration:none;
+            font-weight:700;
+            display:inline-block;
+        }
+
+        .approve{
+            background:var(--leaf);
+        }
+
+        .reject{
+            background:#ff4d4d;
+        }
+
+        .approve:hover,
+        .reject:hover{
+            opacity:.9;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>🧑‍💼 Manager Approval Panel</h1>
+    <div class="subtitle">Approve or reject employee leave requests</div>
+
+    <div class="card">
+
+        <table>
+            <tr>
+                <th>Employee</th>
+                <th>Leave</th>
+                <th>Dates</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.employee.name }}</td>
+                <td>{{ r.leave_type.name }}</td>
+                <td>{{ r.start_date }} → {{ r.end_date }}</td>
+                <td>
+                    <div class="actions">
+                        <a href="/leave/approve/{{ r.id }}/" class="btn approve">Approve</a>
+                        <a href="/leave/reject/{{ r.id }}/" class="btn reject">Reject</a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align:center; padding:20px; color:#777;">
+                    No pending requests
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

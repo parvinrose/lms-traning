@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employees - HRMS</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root{
+            --peacock-green: #6fd3c1;
+            --parrot-green: #9ded6b;
+            --leaf-green: #a8e6a1;
+        }
+
+        body{
+            background: #ecfff4;
+        }
+
+        .header-gradient{
+            background: linear-gradient(90deg,
+                var(--peacock-green),
+                var(--leaf-green),
+                var(--parrot-green)
+            );
+        }
+
+        .section-gradient{
+            background: linear-gradient(90deg,
+                var(--peacock-green),
+                var(--leaf-green),
+                var(--parrot-green)
+            );
+        }
+
+        .card-gradient{
+            background: linear-gradient(135deg,
+                var(--peacock-green),
+                var(--leaf-green),
+                var(--parrot-green)
+            );
+        }
+
+        .card{
+            transition: .3s ease;
+        }
+
+        .card:hover{
+            transform: translateY(-6px) scale(1.01);
+        }
+    </style>
+</head>
+
+<body class="font-sans">
+
+<!-- HEADER -->
+<header class="header-gradient shadow-md p-4 flex justify-between">
+    <h1 class="text-2xl font-bold text-green-900">HRMS – Employees</h1>
+
+    <nav class="space-x-6">
+        <a href="{% url 'home' %}" class="text-green-900 font-medium">Home</a>
+        <a href="{% url 'role_list' %}" class="text-green-900 font-medium">Roles</a>
+        <a href="{% url 'user_list' %}" class="text-green-900 font-medium">Users</a>
+        <a href="{% url 'employee_list' %}" class="text-green-900 font-medium">Employees</a>
+        <a href="{% url 'logout' %}" class="text-red-700 font-medium">Logout</a>
+    </nav>
+</header>
+
+<!-- PAGE TITLE -->
+<section class="section-gradient text-center shadow-md p-8 rounded-b-xl">
+    <h2 class="text-4xl font-bold text-green-900 mb-3">Employees List</h2>
+    <p class="text-green-800 text-lg">View, add, edit and deactivate employees</p>
+</section>
+
+<!-- ADD BUTTON -->
+<div class="p-6">
+    <a href="{% url 'employee_create' %}" class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded shadow">
+        + Add Employee
+    </a>
+</div>
+
+<!-- EMPLOYEE CARDS -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 p-8">
+
+{% for employee in employees %}
+    <div class="card card-gradient p-6 rounded-xl shadow-lg">
+
+        <h3 class="text-xl font-bold text-green-900">{{ employee.name }}</h3>
+
+        <p class="text-green-800 mt-2">
+            Email: {{ employee.email }}<br>
+            Phone: {{ employee.phone }}<br>
+            Department: {{ employee.department }}
+        </p>
+
+        <p class="mt-2 font-semibold">
+            Status:
+            {% if employee.is_active %}
+                <span class="text-green-700">Active</span>
+            {% else %}
+                <span class="text-red-700">Inactive</span>
+            {% endif %}
+        </p>
+
+        <div class="flex justify-between mt-4">
+            <a href="{% url 'employee_update' employee.id %}" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded">
+                Edit
+            </a>
+
+            <a href="{% url 'employee_deactivate' employee.id %}" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded">
+                Deactivate
+            </a>
+        </div>
+
+    </div>
+{% empty %}
+    <p class="text-center col-span-full text-gray-600">No employees found.</p>
+{% endfor %}
+
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center p-4 mt-10 shadow-inner" style="background:#e2ffe9;">
+    <p class="text-green-800">&copy; 2026 HRMS System</p>
+</footer>
+
+</body>
+</html>

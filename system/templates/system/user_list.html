@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50">
+
+<header class="mt-8">
+    <h1 class="text-4xl font-extrabold text-green-900 text-center">Users</h1>
+</header>
+
+<section class="max-w-5xl mx-auto mt-10 p-6 bg-white rounded-xl shadow-lg">
+    <div class="flex justify-end mb-4">
+        <a href="{% url 'user_create' %}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">Add User</a>
+    </div>
+
+    <table class="min-w-full border border-gray-200 rounded">
+        <thead class="bg-green-200 text-green-900">
+            <tr>
+                <th class="py-2 px-4 border">Name</th>
+                <th class="py-2 px-4 border">Email</th>
+                <th class="py-2 px-4 border">Phone</th>
+                <th class="py-2 px-4 border">Role</th>
+                <th class="py-2 px-4 border">Active</th>
+                <th class="py-2 px-4 border">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr class="text-center border-t">
+                <td class="py-2 px-4">{{ user.name }}</td>
+                <td class="py-2 px-4">{{ user.email }}</td>
+                <td class="py-2 px-4">{{ user.phone }}</td>
+                <td class="py-2 px-4">{{ user.role }}</td>
+                <td class="py-2 px-4">{{ user.is_active|yesno:"Yes,No" }}</td>
+                <td class="py-2 px-4 space-x-2">
+                    <a href="{% url 'user_update' user.id %}" class="bg-blue-500 hover:bg-blue-600 text-white px-2 py-1 rounded">Edit</a>
+                    <a href="{% url 'user_deactivate' user.id %}" class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded">Deactivate</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="py-4 text-center">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+</body>
+</html>

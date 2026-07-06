@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Leave Type</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        /* ---- Color Theme ---- */
+        :root{
+            --peacock:#1BA098;
+            --parrot:#49D17C;
+            --leaf:#7FD07A;
+            --bg:#F4FFF7;
+        }
+
+        body{
+            margin:0;
+            background:var(--bg);
+            font-family: Arial, Helvetica, sans-serif;
+            color:#222;
+        }
+
+        .page{
+            max-width:900px;
+            margin:40px auto;
+            padding:20px;
+        }
+
+        h1{
+            color:var(--peacock);
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            color:#666;
+            margin-bottom:25px;
+        }
+
+        /* ---- Card ---- */
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:18px;
+            box-shadow:0 10px 25px rgba(0,0,0,.08);
+            max-width:700px;
+        }
+
+        label{
+            display:block;
+            font-weight:600;
+            margin-top:14px;
+        }
+
+        input[type="text"],
+        input[type="number"]{
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            border:1px solid #cfcfcf;
+            margin-top:5px;
+            outline:none;
+        }
+
+        input:focus{
+            border-color:var(--parrot);
+            box-shadow:0 0 0 2px rgba(73,209,124,0.2);
+        }
+
+        .checkbox-row{
+            margin-top:10px;
+            font-weight:600;
+        }
+
+        .btn{
+            margin-top:20px;
+            padding:12px 26px;
+            border:none;
+            border-radius:30px;
+            background:linear-gradient(45deg, var(--peacock), var(--leaf));
+            color:white;
+            font-weight:700;
+            cursor:pointer;
+            transition:.2s;
+        }
+
+        .btn:hover{
+            transform:translateY(-2px);
+            box-shadow:0 10px 20px rgba(0,0,0,.15);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>⚙️ Add Leave Type</h1>
+    <div class="subtitle">Create a new leave category for employees</div>
+
+    <div class="card">
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Name</label>
+            <input name="name" type="text">
+
+            <label>Max Per Year</label>
+            <input name="max_per_year" type="number">
+
+            <label class="checkbox-row">
+                <input type="checkbox" name="carry_forward">
+                Carry Forward Allowed
+            </label>
+
+            <label class="checkbox-row">
+                <input type="checkbox" name="requires_approval">
+                Requires Approval
+            </label>
+
+            <button class="btn">
+                Create Leave Type
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

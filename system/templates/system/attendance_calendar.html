@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Calendar</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --------------------------------------------------
+       COLORS
+       -------------------------------------------------- */
+    :root {
+      --light-peacock: #a0d8d8;
+      --light-parrot: #b0e57c;
+      --light-leaf: #c3f0a8;
+      --present: var(--light-peacock);
+      --absent: #f8d7da;
+      --on-leave: var(--light-parrot);
+      --holiday: var(--light-leaf);
+      --text-dark: #333;
+      --bg-light: #f7f9f9;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px 0;
+      color: #2e7d32;
+    }
+
+    .calendar-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    table.calendar {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: white;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table.calendar th {
+      background-color: #2e7d32;
+      color: white;
+      padding: 10px 0;
+    }
+
+    table.calendar td {
+      border: 1px solid #e0e0e0;
+      height: 100px;
+      vertical-align: top;
+      padding: 5px;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    table.calendar td span.date {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    table.calendar td.present {
+      background-color: var(--present);
+    }
+
+    table.calendar td.absent {
+      background-color: var(--absent);
+    }
+
+    table.calendar td.on-leave {
+      background-color: var(--on-leave);
+    }
+
+    table.calendar td.holiday {
+      background-color: var(--holiday);
+    }
+
+    /* Tooltip for attendance status */
+    table.calendar td:hover::after {
+      content: attr(data-status);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #333;
+      color: #fff;
+      padding: 3px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+      gap: 20px;
+    }
+
+    .legend div {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend div span {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      border-radius: 4px;
+    }
+    .legend .present span { background: var(--present); }
+    .legend .absent span { background: var(--absent); }
+    .legend .on-leave span { background: var(--on-leave); }
+    .legend .holiday span { background: var(--holiday); }
+
+  </style>
+</head>
+<body>
+
+  <h1>Attendance Calendar</h1>
+
+  <div class="calendar-container">
+
+    <!-- Legend -->
+    <div class="legend">
+      <div class="present"><span></span> Present</div>
+      <div class="absent"><span></span> Absent</div>
+      <div class="on-leave"><span></span> On Leave</div>
+      <div class="holiday"><span></span> Holiday</div>
+    </div>
+
+    <!-- Calendar Table -->
+    <table class="calendar">
+      <thead>
+        <tr>
+          <th>Sun</th>
+          <th>Mon</th>
+          <th>Tue</th>
+          <th>Wed</th>
+          <th>Thu</th>
+          <th>Fri</th>
+          <th>Sat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="holiday" data-status="Holiday"><span class="date">1</span></td>
+          <td class="present" data-status="Present"><span class="date">2</span></td>
+          <td class="present" data-status="Present"><span class="date">3</span></td>
+          <td class="absent" data-status="Absent"><span class="date">4</span></td>
+          <td class="present" data-status="Present"><span class="date">5</span></td>
+          <td class="on-leave" data-status="On Leave"><span class="date">6</span></td>
+          <td class="present" data-status="Present"><span class="date">7</span></td>
+        </tr>
+        <tr>
+          <td class="present" data-status="Present"><span class="date">8</span></td>
+          <td class="present" data-status="Present"><span class="date">9</span></td>
+          <td class="absent" data-status="Absent"><span class="date">10</span></td>
+          <td class="present" data-status="Present"><span class="date">11</span></td>
+          <td class="on-leave" data-status="On Leave"><span class="date">12</span></td>
+          <td class="present" data-status="Present"><span class="date">13</span></td>
+          <td class="holiday" data-status="Holiday"><span class="date">14</span></td>
+        </tr>
+        <tr>
+          <td class="present" data-status="Present"><span class="date">15</span></td>
+          <td class="present" data-status="Present"><span class="date">16</span></td>
+          <td class="absent" data-status="Absent"><span class="date">17</span></td>
+          <td class="present" data-status="Present"><span class="date">18</span></td>
+          <td class="present" data-status="Present"><span class="date">19</span></td>
+          <td class="on-leave" data-status="On Leave"><span class="date">20</span></td>
+          <td class="present" data-status="Present"><span class="date">21</span></td>
+        </tr>
+        <tr>
+          <td class="present" data-status="Present"><span class="date">22</span></td>
+          <td class="absent" data-status="Absent"><span class="date">23</span></td>
+          <td class="present" data-status="Present"><span class="date">24</span></td>
+          <td class="on-leave" data-status="On Leave"><span class="date">25</span></td>
+          <td class="present" data-status="Present"><span class="date">26</span></td>
+          <td class="holiday" data-status="Holiday"><span class="date">27</span></td>
+          <td class="present" data-status="Present"><span class="date">28</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</body>
+</html>

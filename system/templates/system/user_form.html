@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create User</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --peacock-green: #6fd3c1;
+            --parrot-green: #9ded6b;
+            --leaf-green: #a8e6a1;
+        }
+
+        body {
+            background: #f1fff6;
+        }
+
+        .card-gradient {
+            background: linear-gradient(135deg, var(--peacock-green), var(--leaf-green), var(--parrot-green));
+        }
+
+        .card {
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px) scale(1.01);
+        }
+
+        input {
+            background: #ffffffcc;
+            border: 1px solid #d1f7d3;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4ade80;
+            box-shadow: 0 0 0 2px #86efac;
+        }
+    </style>
+</head>
+
+<body class="font-sans">
+
+<section class="max-w-xl mx-auto mt-10 card card-gradient p-8 rounded-2xl shadow-xl">
+
+    <h1 class="text-3xl font-bold text-green-900 mb-6 text-center">Create User</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="text-red-700 text-center mb-3">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label class="font-semibold text-green-900">Username</label>
+        <input type="text" name="username" required class="w-full p-2 rounded mb-4">
+
+        <label class="font-semibold text-green-900">Full Name</label>
+        <input type="text" name="name" class="w-full p-2 rounded mb-4">
+
+        <label class="font-semibold text-green-900">Email</label>
+        <input type="email" name="email" class="w-full p-2 rounded mb-4">
+
+        <label class="font-semibold text-green-900">Password</label>
+        <input type="password" name="password" required class="w-full p-2 rounded mb-4">
+
+        <div class="mt-6 flex justify-between">
+            <button class="bg-green-700 hover:bg-green-800 text-white px-5 py-2 rounded-lg shadow">
+                Save
+            </button>
+            <a href="{% url 'user_list' %}" class="bg-gray-500 hover:bg-gray-600 text-white px-5 py-2 rounded-lg shadow">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</section>
+
+<footer class="text-center mt-10 p-4 shadow-inner bg-green-100">
+    <p class="text-green-800">&copy; 2026 HRMS System</p>
+</footer>
+
+</body>
+</html>

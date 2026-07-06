@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HRMS Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        input:focus{
+            outline:none;
+            border-color:#34d399;
+            box-shadow:0 0 0 3px rgba(34,197,94,.3);
+        }
+        .card:hover{transform:translateY(-5px);transition:.3s}
+        .fade-in{opacity:0;animation:fadeIn 1s forwards}
+        @keyframes fadeIn{to{opacity:1}}
+    </style>
+</head>
+
+<body class="bg-green-50 flex items-center justify-center min-h-screen">
+
+<div class="card bg-gradient-to-br from-teal-200 via-green-200 to-lime-200 p-10 rounded-2xl shadow-xl w-full max-w-md fade-in">
+
+    <h1 class="text-3xl font-bold text-green-900 mb-6 text-center">HRMS Login</h1>
+
+    <!-- LOGIN FORM -->
+    <form method="post" action="">
+        {% csrf_token %}
+
+        <div class="mb-4">
+            <label class="block text-green-800 font-medium mb-1">Username</label>
+            <input type="text" name="username" required class="w-full px-4 py-2 rounded border border-green-300">
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-green-800 font-medium mb-1">Password</label>
+            <input type="password" name="password" required class="w-full px-4 py-2 rounded border border-green-300">
+        </div>
+
+        <button type="submit"
+            class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded">
+            Login
+        </button>
+
+    </form>
+
+    {% if messages %}
+        <ul class="mt-4 text-red-700 text-sm">
+            {% for msg in messages %}
+                <li>{{ msg }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <p class="mt-4 text-green-800 text-sm text-center">&copy; 2026 HRMS System</p>
+
+</div>
+
+</body>
+</html>

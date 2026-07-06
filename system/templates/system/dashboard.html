@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LMS Dashboard</title>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+:root{
+    --peacock:#009688;
+    --parrot:#7CFC00;
+    --leaf:#32CD32;
+}
+
+.bg-green-gradient{
+    background: linear-gradient(135deg, #e8fff1, #c8ffe0);
+}
+
+.card-gradient{
+    background: linear-gradient(135deg, #e0fff4, #ddffea);
+}
+
+.table-scroll{
+    max-height:400px;
+    overflow-y:auto;
+}
+</style>
+</head>
+
+<body class="bg-green-gradient min-h-screen">
+
+<!-- TOP NAVBAR -->
+<nav class="bg-[var(--peacock)] text-white p-4 shadow">
+    <div class="flex justify-between">
+        <h1 class="text-2xl font-bold">Leave Management Dashboard</h1>
+        <span class="font-semibold">Welcome, {{ user.username }}</span>
+    </div>
+</nav>
+
+<div class="flex">
+
+<!-- SIDEBAR -->
+<aside class="w-64 h-screen bg-white shadow-lg p-5">
+    <h2 class="text-xl font-semibold text-[var(--peacock)] mb-4">Menu</h2>
+    <ul class="space-y-3 font-medium">
+        <li><a href="/dashboard/" class="text-[var(--leaf)]">🏠 Dashboard</a></li>
+        <li><a href="/leave/apply/">📝 Apply Leave</a></li>
+        <li><a href="/leave/list/">📄 My Leave Applications</a></li>
+        <li><a href="/leave/balance/">🧮 Leave Balance</a></li>
+        <li><a href="/leave/calendar/">📅 Leave Calendar</a></li>
+        <li><a href="/manager/panel/">🧑‍💼 Manager Panel</a></li>
+        <li><a href="/leave/types/">⚙️ Leave Types (Admin)</a></li>
+        <li><a href="/leave/reports/" class="text-[var(--peacock)] font-semibold">📊 Export CSV</a></li>
+    </ul>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="flex-1 p-6">
+
+<!-- SUMMARY CARDS -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+<div class="card-gradient rounded-xl p-5 shadow">
+    <p class="text-gray-600">Available Leave</p>
+    <h2 class="text-3xl font-bold text-[var(--leaf)]">{{ available_leave }}</h2>
+</div>
+
+<div class="card-gradient rounded-xl p-5 shadow">
+    <p class="text-gray-600">Pending Requests</p>
+    <h2 class="text-3xl font-bold text-[var(--peacock)]">{{ pending_requests }}</h2>
+</div>
+
+<div class="card-gradient rounded-xl p-5 shadow">
+    <p class="text-gray-600">Approved Leaves</p>
+    <h2 class="text-3xl font-bold text-[var(--parrot)]">{{ approved_leaves }}</h2>
+</div>
+
+</div>
+
+<!-- ACTION BUTTONS -->
+<div class="mt-8 flex gap-4 flex-wrap">
+
+<a href="/leave/apply/" class="px-5 py-3 rounded-lg shadow font-semibold"
+style="background: var(--peacock); color:white;">
+Apply Leave
+</a>
+
+<a href="/leave/calendar/" class="px-5 py-3 rounded-lg shadow font-semibold"
+style="background: var(--leaf); color:white;">
+View Calendar
+</a>
+
+
+<a href="/leave/reports/export/" class="px-5 py-3 rounded-lg shadow font-semibold"
+style="background: #00695c; color:white;">
+Export CSV
+</a>
+
+</div>
+
+<!-- RECENT LEAVE TABLE -->
+<div class="mt-10 bg-white p-6 rounded-xl shadow table-scroll">
+
+<h2 class="text-xl font-semibold mb-4 text-[var(--peacock)]">
+Recent Leave Requests
+</h2>
+
+<table class="w-full text-left border-collapse border">
+<thead class="bg-[var(--peacock)] text-white">
+<tr>
+<th class="p-3 border">Date</th>
+<th class="p-3 border">Type</th>
+<th class="p-3 border">Status</th>
+<th class="p-3 border">Days</th>
+<th class="p-3 border">Action</th>
+</tr>
+</thead>
+
+<tbody>
+{% for leave in recent_leaves %}
+<tr class="border-b hover:bg-green-50">
+<td class="p-3">{{ leave.start_date }} - {{ leave.end_date }}</td>
+<td class="p-3">{{ leave.leave_type.name }}</td>
+<td class="p-3">
+<span class="px-3 py-1 rounded-lg 
+{% if leave.status == 'Approved' %} bg-green-200 text-green-700
+{% elif leave.status == 'Rejected' %} bg-red-200 text-red-700
+{% else %} bg-yellow-200 text-yellow-700 {% endif %}">
+{{ leave.status }}
+</span>
+</td>
+<td class="p-3">{{ leave.total_days }}</td>
+<td class="p-3 flex gap-2">
+{% if leave.status == 'Pending' %}
+<a href="/leave/approve/{{ leave.id }}/" class="px-3 py-1 rounded text-white" style="background: var(--leaf);">Approve</a>
+<a href="/leave/reject/{{ leave.id }}/" class="px-3 py-1 rounded text-white" style="background: #ff4d4d;">Reject</a>
+{% else %}
+<span class="text-gray-500">N/A</span>
+{% endif %}
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="5" class="text-center py-5">No recent leaves found</td></tr>
+{% endfor %}
+</tbody>
+</table>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+</html>
