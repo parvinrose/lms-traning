@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 import models
 import schemas
 from database import get_db
-from settings import MIN_COMPARE_VEHICLES 
+from settings import MAX_COMPARE_VEHICLES
 
 router = APIRouter(prefix="/vehicles", tags=["Vehicles"])
 
