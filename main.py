@@ -9,6 +9,7 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Vehicle Color Master API",
+    
     description="APIs to manage available vehicle colors",
     version="1.0.0",
 )
