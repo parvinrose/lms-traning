@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from models import VehicleColor
 from sqlalchemy import func
 
 from database import get_db
@@ -80,3 +81,13 @@ def delete_color(color_id: int, db: Session = Depends(get_db)):
     color.is_deleted = True
     db.commit()
     return {"message": "Color deleted successfully"}
+
+
+@router.get("", response_model=list[VehicleColorOut])
+def list_colors(db: Session = Depends(get_db)):
+    return (
+        db.query(VehicleColor)
+        .filter(VehicleColor.is_deleted.is_(False))
+        .order_by(VehicleColor.name)
+        .all()
+    )
