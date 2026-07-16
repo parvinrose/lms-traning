@@ -62,7 +62,6 @@ def update_color(color_id: int, payload: VehicleColorUpdate, db: Session = Depen
         raise HTTPException(status_code=400, detail="Color name already exists")
 
     color.name = payload.name.strip()
-    
     db.commit()
     db.refresh(color)
     return color
@@ -79,6 +78,5 @@ def delete_color(color_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Color not found")
 
     color.is_deleted = True
-
     db.commit()
     return {"message": "Color deleted successfully"}
